@@ -24,11 +24,11 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 load_dotenv()
 
 # Defaults match docker-compose.yml and .env.example for local development.
-db_username = os.getenv("DB_USERNAME", "playground")
-db_password = os.getenv("DB_PASSWORD", "playground")
+db_username = os.getenv("DB_USERNAME", "fomo_instagram_data_pipeline")
+db_password = os.getenv("DB_PASSWORD", "fomo_instagram_data_pipeline")
 db_hostname = os.getenv("DB_HOSTNAME", "localhost")
 db_port = os.getenv("DB_PORT", "5439")
-db_database = os.getenv("DB_DATABASE", "playground")
+db_database = os.getenv("DB_DATABASE", "fomo_instagram_data_pipeline")
 
 db_url = f"postgresql+psycopg2://{db_username}:{db_password}@{db_hostname}:{db_port}/{db_database}"
 

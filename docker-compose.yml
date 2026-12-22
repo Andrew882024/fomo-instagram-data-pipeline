@@ -10,9 +10,9 @@
 #   docker compose down -v
 #
 # Postgres: port mapping is HOST:CONTAINER (default host 5439 → container 5432).
-# Connect from the host with DB_PORT / credentials from .env or defaults playground/playground.
+# Connect from the host with DB_PORT / credentials from .env or defaults fomo_instagram_data_pipeline/fomo_instagram_data_pipeline.
 #
-#   psql "postgresql://${DB_USERNAME:-playground}:${DB_PASSWORD:-playground}@127.0.0.1:${DB_PORT:-5439}/${DB_DATABASE:-playground}"
+#   psql "postgresql://${DB_USERNAME:-fomo_instagram_data_pipeline}:${DB_PASSWORD:-fomo_instagram_data_pipeline}@127.0.0.1:${DB_PORT:-5439}/${DB_DATABASE:-fomo_instagram_data_pipeline}"
 #
 # Pinned so the Postgres volume keeps its name even if the repo folder is renamed.
 name: fomo-instagram-data-pipeline
@@ -23,16 +23,16 @@ services:
     image: postgres:17-alpine
     container_name: fomo-instagram-data-pipeline-postgres
     environment:
-      POSTGRES_USER: ${DB_USERNAME:-playground}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-playground}
-      POSTGRES_DB: ${DB_DATABASE:-playground}
+      POSTGRES_USER: ${DB_USERNAME:-fomo_instagram_data_pipeline}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-fomo_instagram_data_pipeline}
+      POSTGRES_DB: ${DB_DATABASE:-fomo_instagram_data_pipeline}
     ports:
       # Host port defaults to 5439 so it does not clash with a local Postgres on 5432 (container still listens on 5432).
       - "${DB_PORT:-5439}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U playground -d playground"]
+      test: ["CMD-SHELL", "pg_isready -U fomo_instagram_data_pipeline -d fomo_instagram_data_pipeline"]
       interval: 5s
       timeout: 5s
       retries: 5

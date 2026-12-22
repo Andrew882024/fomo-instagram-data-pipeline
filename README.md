@@ -73,7 +73,7 @@ All settings live in `.env` at the repo root. Use plain `KEY=value` lines only, 
 
 | Variable | Used by | Notes |
 |----------|---------|-------|
-| `DB_USERNAME`, `DB_PASSWORD`, `DB_HOSTNAME`, `DB_PORT`, `DB_DATABASE` | everything | Defaults are `playground` / `localhost` / `5439` |
+| `DB_USERNAME`, `DB_PASSWORD`, `DB_HOSTNAME`, `DB_PORT`, `DB_DATABASE` | everything | Defaults are `fomo_instagram_data_pipeline` / `localhost` / `5439` |
 | `GEMINI_API_KEY` | AI analyze, dedup | Required |
 | `GEMINI_MODEL`, `GEMINI_MODEL_FALLBACK` | dedup | Optional model override |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET` | S3 backfill | `AWS_REGION` defaults to `us-east-1` |
@@ -110,7 +110,7 @@ Useful commands:
 ```bash
 docker compose down        # stop Postgres, keep the data
 docker compose down -v     # stop Postgres and wipe the data
-psql "postgresql://playground:playground@127.0.0.1:5439/playground"
+psql "postgresql://fomo_instagram_data_pipeline:fomo_instagram_data_pipeline@127.0.0.1:5439/fomo_instagram_data_pipeline"
 ```
 
 There is also a throwaway test database on port **5440**:
