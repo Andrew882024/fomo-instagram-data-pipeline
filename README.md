@@ -116,7 +116,7 @@ psql "postgresql://playground:playground@127.0.0.1:5439/playground"
 There is also a throwaway test database on port **5440**:
 
 ```bash
-docker compose --project-directory playwright-playground-test up -d
+docker compose --project-directory fomo-instagram-data-pipeline-test up -d
 ```
 
 ---
@@ -154,7 +154,7 @@ The full idea is written up in [`contract_oriented_programming_principle.md`](co
 │   └── fomo_sync/                        # local → FOMO
 ├── Blueprint_db.py                       # SQLAlchemy model + session (shared)
 ├── docker-compose.yml                    # Postgres (port 5439)
-├── playwright-playground-test/           # test Postgres (port 5440)
+├── fomo-instagram-data-pipeline-test/    # test Postgres (port 5440)
 ├── useful_command.txt                    # one-line commands for each step
 └── contract_oriented_programming_principle.md
 ```

@@ -2,7 +2,7 @@
 #
 # Bring Postgres up (detached):
 #   docker compose up -d
-#   docker compose --project-directory playwright-playground-test up -d #test version
+#   docker compose --project-directory fomo-instagram-data-pipeline-test up -d #test version
 #
 # Stop and remove containers (data in named volumes is kept):
 #   docker compose down
