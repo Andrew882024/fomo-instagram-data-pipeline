@@ -1,7 +1,7 @@
 venv/
 .playwright_instagram_profile/
 .env
-# Firefox-export cookie JSON (see INSTAGRAM_COOKIE_FILE in .env.example)
+# Firefox-export cookie JSON (see "Instagram login" in README.md)
 instagram_cookies*.json
 temp_download/
 temp_download_raw/
