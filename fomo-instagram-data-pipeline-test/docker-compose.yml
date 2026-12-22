@@ -18,7 +18,7 @@
 #
 # docker exec -t fomo-instagram-data-pipeline-postgres pg_dump -U playground playground | \docker exec -i fomo-instagram-data-pipeline-postgres-test psql -U playground playground
 # Pinned so the Postgres volume keeps its name even if the folder is renamed.
-name: playwright-playground-test
+name: fomo-instagram-data-pipeline-test
 
 services:
   postgres:
