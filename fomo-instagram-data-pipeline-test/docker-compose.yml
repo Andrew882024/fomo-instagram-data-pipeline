@@ -16,7 +16,7 @@
 #   psql "postgresql://${DB_USERNAME:-playground}:${DB_PASSWORD:-playground}@127.0.0.1:${DB_PORT:-5439}/${DB_DATABASE:-playground}"
 #
 #
-# docker exec -t playwright-playground-postgres pg_dump -U playground playground | \docker exec -i playwright-playground-postgres-test psql -U playground playground
+# docker exec -t fomo-instagram-data-pipeline-postgres pg_dump -U playground playground | \docker exec -i fomo-instagram-data-pipeline-postgres-test psql -U playground playground
 # Pinned so the Postgres volume keeps its name even if the folder is renamed.
 name: playwright-playground-test
 
@@ -24,7 +24,7 @@ services:
   postgres:
     # 17 is a solid current major; pin here for reproducible builds (bump when you upgrade).
     image: postgres:17-alpine
-    container_name: playwright-playground-postgres-test
+    container_name: fomo-instagram-data-pipeline-postgres-test
     environment:
       POSTGRES_USER: ${DB_USERNAME:-playground}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-playground}

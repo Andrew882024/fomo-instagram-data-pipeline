@@ -21,7 +21,7 @@ services:
   postgres:
     # 17 is a solid current major; pin here for reproducible builds (bump when you upgrade).
     image: postgres:17-alpine
-    container_name: playwright-playground-postgres
+    container_name: fomo-instagram-data-pipeline-postgres
     environment:
       POSTGRES_USER: ${DB_USERNAME:-playground}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-playground}
