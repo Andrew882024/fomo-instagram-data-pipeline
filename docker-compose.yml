@@ -14,6 +14,9 @@
 #
 #   psql "postgresql://${DB_USERNAME:-playground}:${DB_PASSWORD:-playground}@127.0.0.1:${DB_PORT:-5439}/${DB_DATABASE:-playground}"
 #
+# Pinned so the Postgres volume keeps its name even if the repo folder is renamed.
+name: playwright-playground
+
 services:
   postgres:
     # 17 is a solid current major; pin here for reproducible builds (bump when you upgrade).

@@ -1,4 +1,4 @@
-# playwright-Playground
+# fomo-instagram-scrape-and-analyze-pipeline
 
 Turns UCSD student-org Instagram accounts into a clean event feed for **FOMO**.
 

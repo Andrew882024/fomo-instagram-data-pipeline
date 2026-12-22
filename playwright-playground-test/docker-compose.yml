@@ -17,6 +17,9 @@
 #
 #
 # docker exec -t playwright-playground-postgres pg_dump -U playground playground | \docker exec -i playwright-playground-postgres-test psql -U playground playground
+# Pinned so the Postgres volume keeps its name even if the folder is renamed.
+name: playwright-playground-test
+
 services:
   postgres:
     # 17 is a solid current major; pin here for reproducible builds (bump when you upgrade).
